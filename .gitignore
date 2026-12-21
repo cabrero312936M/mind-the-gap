@@ -1,0 +1,5 @@
+# originaux Gemini : seules les images préparées de img/ sont publiées
+assets/
+ETAT_PROJET.md
+PROMPTS_GEMINI.md
+__pycache__/
