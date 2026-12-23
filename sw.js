@@ -1,10 +1,10 @@
 // Mode hors ligne : ne s'active qu'en HTTPS (GitHub Pages) ou sur localhost.
 // Réseau d'abord (mises à jour), cache en secours sans connexion. Changer VERSION à chaque mise en ligne.
-const VERSION = "mind-the-gap-v2";
+const VERSION = "mind-the-gap-v3";
 const CARTES = ["rouge", "bleu", "jaune", "vert", "violet", "orange", "noir", "argent", "victoire"].map(c => `img/theme-${c}.jpg`).concat(["img/plateau-fond.jpg"]);
 const QUESTIONS = ["voyage", "resto", "maison", "travail", "sante", "loisirs"].flatMap(t => [1, 2, 3].map(n => `questions/${t}-${n}.js`));
 const CORE = [...QUESTIONS, "./", "index.html", "style.css", "game.js", "questions.js", "sons.js", "manifest.webmanifest",
-  "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png", ...CARTES];
+  "icones/drapeau-180.png", "icones/drapeau-192.png", "icones/drapeau-512.png", ...CARTES];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
